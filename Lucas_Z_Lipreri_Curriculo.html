@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lucas Z Lipreri</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --h3_accent: #0e76a3;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, sans-serif;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      header {
+        padding: 2.5rem 1rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.4rem;
+      }
+
+      .lang-buttons button {
+        margin: 0.3rem;
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #000;
+        cursor: pointer;
+      }
+
+      section {
+        max-width: 1000px;
+        margin: auto;
+        padding: 2rem 1rem;
+      }
+
+      .box {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.2rem;
+      }
+
+      h2 {
+        margin-bottom: 0.5rem;
+        border-left: 4px solid var(--accent);
+        padding-left: 0.5rem;
+      }
+
+      h3 {
+        padding-left: 0.5rem;
+        margin-top: 1rem;
+        margin-bottom: 0.3rem;
+        color: var(--h3_accent);
+      }
+
+      .skills ul,
+      .known_Programs ul,
+      .languages ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0.5rem;
+        list-style: none;
+      }
+
+      .experience ul {
+        display: grid;
+        gap: 0.5rem;
+        list-style: none;
+      }
+
+      .skills li,
+      .known_Programs li,
+      .languages li,
+      .experience li {
+        background: #020617;
+        padding: 0.5rem;
+        border-radius: 6px;
+        text-align: center;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+
+      .project {
+        background: #020617;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.2rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 data-i18n="name"></h1>
+      <p data-i18n="subtitle"></p>
+      <div class="lang-buttons">
+        <button onclick="setLang('pt')">🇧🇷 PT</button>
+        <button onclick="setLang('en')">🇺🇸 EN</button>
+        <button onclick="setLang('es')">🇪🇸 ES</button>
+      </div>
+    </header>
+
+    <section>
+      <div class="box about">
+        <h2 data-i18n="about_title"></h2>
+        <p data-i18n="about_text"></p>
+      </div>
+
+      <div class="box experience">
+        <h2 data-i18n="experience_title"></h2>
+
+        <h3 data-i18n="experience_1"></h3>
+
+        <p data-i18n="experience_1_p1"></p>
+        <p data-i18n="experience_1_p2"></p>
+        <p data-i18n="experience_1_p3"></p>
+        <p data-i18n="experience_1_p4"></p>
+
+        <h3 data-i18n="experience_2"></h3>
+        <p data-i18n="experience_2_p1"></p>
+        <p data-i18n="experience_2_p2"></p>
+        <p data-i18n="experience_2_p3"></p>
+        <p data-i18n="experience_2_p4"></p>
+
+        <h3 data-i18n="experience_3"></h3>
+        <p data-i18n="experience_3_p1"></p>
+        <p data-i18n="experience_3_p2"></p>
+        <p data-i18n="experience_3_p3"></p>
+      </div>
+
+      <div class="box skills">
+        <h2 data-i18n="skills_title"></h2>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>Arduino</li>
+          <li>Git & GitHub</li>
+          <li>C++</li>
+          <li>C#</li>
+          <li data-i18n="eletronic_skill_box"></li>
+        </ul>
+      </div>
+
+      <div class="box known_Programs">
+        <h2 data-i18n="known_programs_title"></h2>
+        <ul>
+          <li>Visual Studio Code</li>
+          <li>Figma</li>
+          <li>AutoCAD</li>
+          <li>SolidWorks</li>
+          <li>Microsoft Office</li>
+          <li>3D Experience</li>
+          <li>Catia</li>
+          <li>E3 Series</li>
+          <li>KIKAD</li>
+        </ul>
+      </div>
+
+      <div class="box languages">
+        <h2 data-i18n="languages_title"></h2>
+        <ul>
+          <li data-i18n="Portuguese"></li>
+          <li data-i18n="English"></li>
+          <li data-i18n="Spanish"></li>
+          <li data-i18n="Japanese"></li>
+        </ul>
+        <br />
+        <h2 data-i18n="exchange_title"></h2>
+        <p data-i18n="exchange_text"></p>
+      </div>
+
+      <!-- 
+      <div class="box projects">
+        <h2 data-i18n="projects_title"></h2>
+        <div class="projects-grid">
+          <div class="project">
+            <h3></h3>
+            <p data-i18n="project_desc"></p>
+          </div>
+        </div>
+      </div> 
+      -->
+
+      <div class="box contact">
+        <h2 data-i18n="contact_title"></h2>
+        <a href="tel:+5554991840145">Cell. +55 (54) 99184-0145</a>
+        <br />
+        <a href="mailto:Z.Lucas.Lipreri@gmail.com"
+          >G-mail: Z.Lucas.Lipreri@gmail.com</a
+        >
+        <br />
+        <a href="https://github.com/Lucas-Lipreri" target="_blank"
+          >GitHub: github.com/Lucas-Lipreri</a
+        >
+        <br />
+        <a href="https://www.linkedin.com/in/lucas-z-lipreri/" target="_blank"
+          >LinkedIn: linkedin.com/in/lucas-z-lipreri/</a
+        >
+      </div>
+    </section>
+
+    <footer data-i18n="footer">© 2026 • Lucas Z Lipreri</footer>
+
+    <script>
+      const translations = {
+        pt: {
+          // Header
+          name: "Lucas Z Lipreri",
+          subtitle: "Desenvolvedor • Maker • Engenharia de Software",
+
+          // About
+          about_title: "Sobre mim",
+          about_text:
+            "Como estudante de Engenharia, sempre fui de procurar problemas, gosto da sensação que tenho quando resolvo uma situação que estava gerando desconforto a alguém, e mais ainda da sensação que tenho quando encontro a solução para ele. </br>Durante grande parte da minha carreira profissional, tive a oportunidade de melhorar diversos incômodos, seja um componente que não funcionava de acordo com a necessidade, ou criando novas soluções</br>Durante meus dias livres, gosto de Jogar, viajar de moto, construir alguma coisa, seja um móvel ou algum sistema, gosto de fazer coisas novas e não gosto muito de ficar parado.",
+
+          // Experience
+          experience_title: "Experiência Profissional",
+          experience_1:
+            "Desenhista Detalhista (Setor Eng. Elétrica - Marcopolo) - 03.2022 / 05.2024",
+          experience_1_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_1_p2:
+            "Desenvolvimento de materiais utilizando ferramentas CAD.",
+          experience_1_p3:
+            "Documentação de lógica de programação para sistemas embarcados.",
+          experience_1_p4: "Programação de rotinas SAP utilizando ABAP.",
+
+          experience_2:
+            "Desenhista Projetista (Setor Eng. Elétrica - Marcopolo) - 05.2024 / 11.2025",
+          experience_2_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_2_p2:
+            "Implementação de funcionalidades em módulos embarcados.",
+          experience_2_p3: "Avaliação e resolução de problemas em mercado.",
+          experience_2_p4:
+            "Idealização de funcionalidades para sistemas embarcados em parceria com terceiros.",
+
+          experience_3:
+            "Desenhista Projetista (Setor Eng. Construtiva - Marcopolo) - 11.2025 / 02.2026",
+          experience_3_p1: "3DExperience, SAP, SAP S/4HANA, Excel",
+          experience_3_p2: "Criação de materiais paramétricos.",
+          experience_3_p3:
+            "Auxiliar na resolução de chamados de usuários 3DExperience (CATIA).",
+
+          // Skills
+          skills_title: "Habilidades",
+          eletronic_skill_box: "Eletrônica",
+
+          // programs
+          known_programs_title: "Programas Conhecidos",
+
+          // languages
+          languages_title: "Idiomas",
+          Portuguese: "Português (Nativo)",
+          English: "Inglês (Fluente)",
+          Spanish: "Espanhol (Básico)",
+          Japanese: "Japonês (Básico)",
+          exchange_title: "Intercambio",
+          exchange_text:
+            "Em Março de 2025, por meio da agencia CI Intercâmbios, tive a oportunidade de conhecer Vancouver, Canada, com o intuito de aprimorar meu inglês e conhecer mais sobre o estilo de vida fora do Brasil. </br>Durante este período de 30 dias, fiquei hospedado junto de um casal de Filipinos e também um aluno Japonês, que me ajudou a aprimorar meus conhecimentos da lingua que também estudo. </br> Por um mês pude aprender a melhorar meu ingles para me ajudar na empresa a qual trabalhava pois estava participando de projetos que envolviam pessoas estrangeiras. </br>Meu intuito sempre foi buscar conhecimento da lingua, cultural e principalmente abranger meu currículo para a area a qual escolhi. </br>Possuo certificados de competência durante este período que também comprovam meu nível de fluência.",
+
+          // projects
+          projects_title: "Projetos",
+          project_desc: "Descrição do projeto e tecnologias usadas.",
+
+          // Contact
+          contact_title: "Contato",
+          footer: "© 2026 • Lucas Z Lipreri",
+        },
+
+        en: {
+          // Header
+          name: "Lucas Z Lipreri",
+          subtitle: "Developer • Maker • Software Engineering",
+
+          // About
+          about_title: "About Me",
+          about_text:
+            "As an Engineering student, I've always been a problem-seeker. I enjoy the feeling I get when I solve a situation that was causing discomfort to someone, and even more so the feeling I get when I find the solution to it. </br>During much of my professional career, I've had the opportunity to improve various discomforts, whether it's a component that wasn't working according to the need or creating new solutions. </br>During my free days, I like to play games, travel by motorcycle, build something, whether it's furniture or some system. I like to do new things and don't like to stay still.",
+
+          // Experience
+          experience_title: "Professional Experience",
+          experience_1:
+            "Detail Designer (Electrical Eng. Sector - Marcopolo) - 03.2022 / 05.2024",
+          experience_1_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_1_p2: "Development of materials using CAD tools.",
+          experience_1_p3:
+            "Documentation of programming logic for embedded systems.",
+          experience_1_p4: "Programming of SAP routines using ABAP.",
+
+          experience_2:
+            "Design Engineer (Electrical Eng. Sector - Marcopolo) - 05.2024 / 11.2025",
+          experience_2_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_2_p2:
+            "Implementation of functionalities in embedded modules.",
+          experience_2_p3: "Evaluation and problem-solving in the market.",
+          experience_2_p4:
+            "Idealization of functionalities for embedded systems in partnership with third parties.",
+
+          experience_3:
+            "Design Engineer (Constructive Eng. Sector - Marcopolo) - 11.2025 / 02.2026",
+          experience_3_p1: "3DExperience, SAP, SAP S/4HANA, Excel",
+          experience_3_p2: "Creation of parametric materials.",
+          experience_3_p3:
+            "Assist in resolving 3DExperience (CATIA) user calls.",
+
+          // skills
+          skills_title: "Skills",
+          eletronic_skill_box: "Electronics",
+
+          // programs
+          known_programs_title: "Known Programs",
+
+          // languages
+          languages_title: "Languages",
+          Portuguese: "Portuguese (Native)",
+          English: "English (Fluent)",
+          Spanish: "Spanish (Basic)",
+          Japanese: "Japanese (Basic)",
+          exchange_title: "Exchange",
+          exchange_text:
+            "In March 2025, through the CI Intercâmbios agency, I had the opportunity to visit Vancouver, Canada, with the aim of improving my English and learning more about the lifestyle outside of Brazil. </br>During this 30-day period, I stayed with a Filipino couple and also a Japanese student, who helped me improve my knowledge of the language I also study. </br> For a month I was able to learn to improve my English to help me in the company I worked for as I was participating in projects that involved foreign people. </br>My intention has always been to seek knowledge of the language, culture and mainly broaden my resume for the area I chose. </br>I have competency certificates during this period that also prove my level of fluency.",
+          // projects
+          projects_title: "Projects",
+          project_desc: "Project description and technologies used.",
+          contact_title: "Contact",
+
+          footer: "© 2026 • Lucas Z Lipreri",
+        },
+
+        es: {
+          // Header
+          name: "Lucas Z Lipreri",
+          subtitle: "Desarrollador • Maker • Ingeniería de Software",
+
+          // About
+          about_title: "Sobre mí",
+          about_text:
+            "Como estudiante de Ingeniería, siempre he sido un buscador de problemas. Me gusta la sensación que tengo cuando resuelvo una situación que estaba causando incomodidad a alguien, y más aún la sensación que tengo cuando encuentro la solución para ello. </br>Durante gran parte de mi carrera profesional, he tenido la oportunidad de mejorar diversas incomodidades, ya sea un componente que no funcionaba de acuerdo con la necesidad o creando nuevas soluciones. </br>Durante mis días libres, me gusta jugar, viajar en moto, construir algo, ya sea un mueble o algún sistema. Me gusta hacer cosas nuevas y no me gusta quedarme quieto.",
+
+          // experience
+          experience_title: "Experiencia Profesional",
+          experience_1:
+            "Diseñador Detallista (Sector Ing. Eléctrica - Marcopolo) - 03.2022 / 05.2024",
+          experience_1_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_1_p2: "Desarrollo de materiales usando herramientas CAD.",
+          experience_1_p3:
+            "Documentación de lógica de programación para sistemas embebidos.",
+          experience_1_p4: "Programación de rutinas SAP usando ABAP.",
+
+          experience_2:
+            "Ingeniero de Diseño (Sector Ing. Eléctrica - Marcopolo) - 05.2024 / 11.2025",
+          experience_2_p1:
+            "Solidworks, E3 Series, 3DExperience, Bizagi, Altair Embed, SAP",
+          experience_2_p2:
+            "Implementación de funcionalidades en módulos embebidos.",
+          experience_2_p3:
+            "Evaluación y resolución de problemas en el mercado.",
+          experience_2_p4:
+            "Idealización de funcionalidades para sistemas embebidos en asociación con terceros.",
+
+          experience_3:
+            "Ingeniero de Diseño Constructivo (Sector Ing. Constructiva - Marcopolo) - 11.2025 / 02.2026",
+          experience_3_p1: "3DExperience, SAP, SAP S/4HANA, Excel",
+          experience_3_p2: "Creación de materiales paramétricos.",
+          experience_3_p3:
+            "Asistencia en la resolución de consultas del usuario en 3DExperience (CATIA).",
+
+          // skills
+          skills_title: "Habilidades",
+          eletronic_skill_box: "Electrónica",
+
+          // programs
+          known_programs_title: "Programas Conocidos",
+
+          // languages
+          languages_title: "Idiomas",
+          Portuguese: "Portugués (Nativo)",
+          English: "Inglés (Fluido)",
+          Spanish: "Español (Básico)",
+          Japanese: "Japonés (Básico)",
+          exchange_title: "Intercambio",
+          exchange_text:
+            "En marzo de 2025, a través de la agencia CI Intercâmbios, tuve la oportunidad de visitar Vancouver, Canadá, con el objetivo de mejorar mi inglés y aprender más sobre el estilo de vida fuera de Brasil. </br>Durante este período de 30 días, me alojé con una pareja filipina y también un estudiante japonés, que me ayudó a mejorar mi conocimiento del idioma que también estudio. </br> Durante un mes pude aprender a mejorar mi inglés para ayudarme en la empresa en la que trabajaba ya que estaba participando en proyectos que involucraban personas extranjeras. </br>Mi intención siempre ha sido buscar conocimiento del idioma, la cultura y principalmente ampliar mi currículum para el área que elegí. </br>Tengo certificados de competencia durante este período que también prueban mi nivel de fluidez.",
+
+          // projects
+          projects_title: "Proyectos",
+          project_desc: "Descripción del proyecto y tecnologías utilizadas.",
+
+          // Contact
+          contact_title: "Contacto",
+          footer: "© 2026 • Lucas Z Lipreri",
+        },
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem("lang") || "pt";
+        setLang(savedLang);
+      });
+
+      function setLang(lang) {
+        localStorage.setItem("lang", lang);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          el.innerHTML = translations[lang][key];
+        });
+      }
+    </script>
+  </body>
+</html>
